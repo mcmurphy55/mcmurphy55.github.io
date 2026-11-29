@@ -6,7 +6,8 @@ type AppProfile = {
   url: string
   accent: string
   shadow: string
-  summary: string
+  /** A list keeps each phrase on one line, wrapping only between them. */
+  summary: string | string[]
   description: string
   highlights: string[]
   stack: string[]
@@ -28,30 +29,24 @@ type AccentStyle = CSSProperties & {
 
 const appProfiles: AppProfile[] = [
   {
-    name: 'Cinemagora',
-    url: 'https://apps.apple.com/jp/app/cinemagora/id6759182517',
-    accent: '#e65f2a',
-    shadow: 'rgba(230, 95, 42, 0.22)',
-    summary: '映画を観た直後の熱量を、少人数の会話へつなぐ。',
-    description: '上映中の映画を記録し、2〜4人で感想を語り合えるiOSアプリ。',
-    highlights: ['上映中映画の一覧と評価記録', '映画単位のマッチング', 'UGC安全機能と審査用デモ'],
-    stack: ['SwiftUI', 'Firebase', 'Cloud Functions', 'App Store Review'],
+    name: 'Us',
+    url: 'https://apps.apple.com/jp/app/us-family-stories/id6828787323',
+    accent: '#24384b',
+    shadow: 'rgba(36, 56, 75, 0.22)',
+    summary: ['いちばん近い人の、', 'いちばん知らない話。'],
+    description: '大切な人の話を聞き、声と記録を残すiOSアプリ。',
+    highlights: ['サイコロで質問を選ぶ', '文字起こし・要約・人物紹介', '一人ひとりのアルバム'],
+    stack: ['SwiftUI', 'SwiftData + CloudKit', 'Speech', 'Foundation Models'],
     images: [
       {
-        src: '/apps/cinemagora/home.png',
-        alt: 'CinemagoraのHome画面スクリーンショット',
-        presentation: 'poster',
+        src: '/apps/us/album.png',
+        alt: 'Usのアルバムの表紙画面スクリーンショット',
       },
       {
-        src: '/apps/cinemagora/session.png',
-        alt: 'Cinemagoraのセッション画面スクリーンショット',
-        presentation: 'poster',
+        src: '/apps/us/recording.png',
+        alt: 'Usの録音中の画面スクリーンショット',
       },
     ],
-    heroImage: {
-      src: '/apps/cinemagora/hero-home.png',
-      alt: 'Cinemagoraの実際のHome画面スクリーンショット',
-    },
   },
   {
     name: 'Attention',
@@ -132,7 +127,15 @@ function AppSection({ app, index }: { app: AppProfile; index: number }) {
       <div className="appCopy">
         <p className="sectionNumber">{String(index + 1).padStart(2, '0')}</p>
         <h2>{app.name}</h2>
-        <p className="appSummary">{app.summary}</p>
+        <p className="appSummary">
+          {typeof app.summary === 'string'
+            ? app.summary
+            : app.summary.map((phrase) => (
+                <span key={phrase} className="summaryPhrase">
+                  {phrase}
+                </span>
+              ))}
+        </p>
         <p className="appDescription">{app.description}</p>
         <ul className="highlights" aria-label={`${app.name}の主要機能`}>
           {app.highlights.map((highlight) => (
@@ -177,7 +180,7 @@ function App() {
       <section className="heroSection" id="top">
         <div className="heroCopy">
           <h1>iOS Apps</h1>
-          <p>映画、集中、沖縄語学習。3つのiOSアプリを企画から実装まで手がけています。</p>
+          <p>家族の記録、集中、沖縄語学習。3つのiOSアプリを企画から実装まで手がけています。</p>
           <div className="heroActions">
             <a href="#apps" className="primaryAction">
               3つのアプリを見る

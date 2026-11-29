@@ -2,7 +2,7 @@
 
 GitHub Pages portfolio for three iOS apps:
 
-- Cinemagora
+- Us
 - Attention
 - Uchinalingo
 
